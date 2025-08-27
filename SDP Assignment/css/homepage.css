@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: "Silkscreen", sans-serif;
+    text-transform: capitalize;
+    text-decoration: none;
+}
+
+
+body {
+    min-height: auto;
+    background-color: #DBDBDB;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff55;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 0px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+header .logo {
+    font-weight: border;
+    font-size: 25px;
+    color: #333;
+}
+
+header .navbar ul {
+    list-style: none;
+}
+
+header .navbar ul li {
+    position: relative;
+    float: left;
+}
+
+header .navbar ul li a {
+    font-size: 20px;
+    padding: 20px;
+    color: #333;
+    display: block;
+}
+
+header .navbar ul li a:hover {
+    background: #333333a9;
+    color: #fff;
+}
+
+header .navbar ul li ul {
+    position: absolute;
+    left: 0;
+    width: 320px;
+    background: #ffffffbd;
+    display: none;
+}
+
+header .navbar ul li ul li {
+    width: 100%;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+header .navbar ul li ul li ul {
+    left: 320px;
+    top: 0px;
+}
+
+header .navbar ul li:hover > ul {
+    display: initial;
+}
+
+
+#menu-bar {
+    display: none;
+}
+
+
+header label {
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+    display: none;
+}
+
+
+.spline-container {
+    position: absolute;
+    top: 60px;
+    left: 80px;
+    width: 750px; 
+    height: 92vh; 
+}
+
+.content {
+    margin-top: 16%;
+    color: #333;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: 80px;
+}
+
+.content h1 {
+    font-size: 70px;
+    font-weight: 550;
+    line-height: 85px;
+    margin-bottom: 25px;
+}
+
+.content p {
+    font-size: 18px;
+    line-height: 50px;
+}
+
+.btn {
+    width: 200px;
+    height: 40px;
+    background: #eba2eb;
+    border: 2px solid #eba2eb;
+    margin-top: 13px;
+    color: #fff;
+    font-size: 16px;
+    border-top-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    cursor: pointer;
+    position:relative;
+    display:inline-block;
+    margin:20px;
+}
+
+.btn:hover {
+    color: #eba2eb;
+    background: #fff;
+    transition: 0.15s;
+}
+
+.btn:active {
+    background: #fff;
+    color: #eba2eb;
+    transition: 0.15s;
+}
+
+
+@media(max-width:991px) {
+
+    header {
+        padding: 20px;
+    }
+    
+    header label {
+        display: initial;
+    }
+
+    header .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    header .navbar ul li {
+        width: 100%;
+    }
+
+    header .navbar ul li ul {
+        position: relative;
+        width: 100%;
+    }
+
+    header .navbar ul li ul li {
+        background: #eee;
+    }
+
+    #menu-bar:checked ~ .navbar {
+        display: initial;
+    }
+
+
+    
+}

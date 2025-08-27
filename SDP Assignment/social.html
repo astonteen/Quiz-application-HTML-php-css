@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/socialcornerr.css">
+    <title>Social Corner</title>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="image/logo.png" alt="" width="200px">
+        </div>
+        
+        <input type="checkbox" id="menu-bar">
+        <label for="menu-bar">Menu</label>
+    
+        <nav class="navbar">
+            <ul>
+                <li><a href="home.php">Home</a></li>
+                <li><a href="#">Modules + </a>
+                    <ul>
+                        <li><a href="dailyquotes.html">Daily Quotes</a></li>
+                        <li><a href="tedvideo.php">Ted Talk Video</a></li>
+                        <li><a href="#">Grammar Quizzes + </a>
+                            <ul>
+                                <li><a href="grammar_beginner.php">Beginner</a></li>
+                                <li><a href="grammar_intermediate.php">Intermediate</a></li>
+                                <li><a href="grammar_advanced.php">Advanced</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Vocabulary Quizzes + </a>
+                            <ul>
+                                <li><a href="vocabulary_beginner.php">Beginner</a></li>
+                                <li><a href="vocabulary_intermediate.php">Intermediate</a></li>
+                                <li><a href="vocabulary_advanced.php">Advanced</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a href="social.html">Social</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+
+                <li><a href="studentprofile.php">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="video-section">
+        <video autoplay loop muted playsinline class="background-clip">
+            <source src="image/socialbg.mp4" type="video/mp4">
+        </video>
+        
+        <div class="main">
+            <div class="container">
+                <div class="head">Post A Comment</div>
+                <div><span id="comment">0</span> Comments</div>
+                <div class="text"><p>We're happy to hear from you!</p></div>
+                <div class="comments"></div>
+                <div class="commentbox">
+                    <img src="image/userimg.jpg" alt="">
+                    <div class="content">
+                        <h2>Comment as:</h2>
+                        <input type="text" value="Anonymous" class="user">
+    
+                        <div class="commentinput">
+                            <input type="text" placeholder="Enter your comment..." class="usercomment">
+                            <div class="buttons">
+                                <button type="submit" disabled id="publish">Post</button>
+                            </div>
+                        </div>
+    
+                        <p class="policy">This site is protected by DDLY team <a href="">Privacy Policy</a> and <a href="">Terms of Service</a> apply.</p>
+    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        "use strict";
+
+        const userId = {
+            name: null,
+            identity: null,
+            image: null,
+            message: null,
+            date: null
+        };
+
+        const userComment = document.querySelector(".usercomment");
+        const publishBtn = document.querySelector("#publish");
+        const comments = document.querySelector(".comments");
+        const userName = document.querySelector(".user");
+
+        userComment.addEventListener("input", e => {
+            if(!userComment.value) {
+                publishBtn.setAttribute("disabled", "disabled");
+                publishBtn.classList.remove("abled");
+            } else {
+                publishBtn.removeAttribute("disabled");
+                publishBtn.classList.add("abled");
+            }
+        });
+
+        function addPost() {
+            console.log("The button works!");
+            if (!userComment.value) return;
+            userId.name = userName.value;
+            if (userId.name === "Anonymous") {
+                userId.identity = false;
+                userId.image = "image/anonymous.jpg";
+            } else {
+                userId.identity = true;
+                userId.image = "image/user.png";
+            }
+
+            userId.message = userComment.value;
+            userId.date = new Date().toLocaleString();
+            let published = 
+            `<div class="parents">
+                <img src="${userId.image}" alt="User Image">
+                <div>
+                    <h1>${userId.name}</h1>
+                    <p>${userId.message}</p>
+                    <div class="engagements">
+                        <img src="image/like.png" alt="Like">
+                        <img src="image/share.png" alt="Share">
+                    </div>
+                    <span class="date">${userId.date}</span>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>`;
+            comments.innerHTML += published;
+            userComment.value = "";
+
+            saveComment(userId);
+            updateCommentCount();
+            attachDeleteEvents();
+        }
+
+        function saveComment(comment) {
+            let comments = JSON.parse(localStorage.getItem('comments')) || [];
+            comments.push(comment);
+            localStorage.setItem('comments', JSON.stringify(comments));
+        }
+
+        function loadComments() {
+            let comments = JSON.parse(localStorage.getItem('comments')) || [];
+            comments.forEach(comment => {
+                let published = 
+                `<div class="parents">
+                    <img src="${comment.image}" alt="User Image">
+                    <div>
+                        <h1>${comment.name}</h1>
+                        <p>${comment.message}</p>
+                        <div class="engagements">
+                            <img src="image/like.png" alt="Like">
+                            <img src="image/share.png" alt="Share">
+                        </div>
+                        <span class="date">${comment.date}</span>
+                        <button class="delete-btn">Delete</button>
+                    </div>
+                </div>`;
+                document.querySelector(".comments").innerHTML += published;
+            });
+            updateCommentCount();
+            attachDeleteEvents();
+        }
+
+        function updateCommentCount() {
+            let commentsNum = document.querySelectorAll(".parents").length;
+            document.getElementById("comment").textContent = commentsNum;
+        }
+
+        function attachDeleteEvents() {
+            const deleteButtons = document.querySelectorAll(".delete-btn");
+            deleteButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    const parentDiv = this.parentElement.parentElement;
+                    const userName = parentDiv.querySelector("h1").innerText;
+                    const userMessage = parentDiv.querySelector("p").innerText;
+                    deleteComment(userName, userMessage);
+                    parentDiv.remove();
+                    updateCommentCount();
+                });
+            });
+        }
+
+        function deleteComment(name, message) {
+            let comments = JSON.parse(localStorage.getItem('comments')) || [];
+            comments = comments.filter(comment => comment.name !== name || comment.message !== message);
+            localStorage.setItem('comments', JSON.stringify(comments));
+        }
+
+        document.addEventListener('DOMContentLoaded', loadComments);
+        publishBtn.addEventListener("click", addPost);
+    </script>
+</body>
+</html>

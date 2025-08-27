@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+
+* {
+    height: auto;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Silkscreen", sans-serif;
+}
+
+.background-clip video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.Box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 355px;
+    height: 460px;
+    padding: 70px 40px;
+    box-sizing: border-box;
+    background: rgba(179, 177, 177, 0.533);
+    border-radius: 30px;
+}
+
+#register {
+    width: 400px;
+    height: 620px;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    position: absolute;
+    top: calc(-50px);
+}
+
+h2 {
+    margin: 0;
+    margin-bottom: 10px;
+    padding: 0 0 26px;
+    color: #463b5e;
+    text-align: center;
+}
+
+.Box p {
+    margin: 10px;
+    padding: 0;
+    font-weight: bold;
+    color: rgb(33, 33, 68);
+}
+
+.Box input {
+    width: 100%;
+}
+
+.Box input[type="name"],
+.Box input[type="email"],
+.Box input[type="password"] {
+    border: none;
+    border-bottom: 1px solid #000000;
+    background: transparent;
+    outline: none;
+    color: #000;
+    height: 40px;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+::placeholder {
+    color: rgba(28, 27, 27, 0.453);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.Box #fp {
+    color: rgb(33, 33, 68);
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    justify-content: right;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin-top: 3px;
+}
+
+.Box #fp:hover {
+    color: rgb(244, 81, 81);
+    text-decoration: underline;
+}
+
+.Box input[type="submit"] {
+    border: none;
+    outline: none;
+    height: 40px;
+    color: #eee;
+    background-color: #f494bec0;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 20px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.Box input[type="submit"]:hover {
+    background-color:#f494beaa;
+    color: #fff;
+}
+
+.Box .link {
+    color: #000;
+    font-size: 12px;
+    text-align: center;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.Box .link a {
+    color: #3b3636;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 5px;
+    text-decoration: underline;
+}
+
+.Box .link a:hover {
+    color: rgb(221, 242, 36);
+}
+
+.error-msg {
+    color: #ff0000;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+}
+
+
+
+@media (max-width: 768px) {
+    body {
+        background-size: cover;
+    }
+
+    .background-clip {
+        position: fixed;
+        width: 100%;
+        height: auto;
+    }
+}
